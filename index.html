@@ -4,40 +4,35 @@
     <title>猜数字游戏</title>
 </head>
 <body>
-    <h2>🎮 猜数字（1~50）</h2>
+    <h1>猜数字游戏 🎮</h1>
+    <p id="msg">点击开始游戏</p>
 
-    <input id="input" type="number">
-    <button onclick="guess()">猜！</button>
-
-    <p id="result"></p>
+    <button onclick="startGame()">开始游戏</button>
 
     <script>
-        let secret = Math.floor(Math.random() * 50) + 1;
-        let attempts = 0;
-        let maxAttempts = 5;
+        function startGame() {
+            let secret = Math.floor(Math.random() * 50) + 1;
+            let count = 0;
 
-        function guess() {
-            let value = document.getElementById("input").value;
-            let result = document.getElementById("result");
+            while (true) {
+                let guess = prompt("请输入1-50的数字");
 
-            if (value === "") {
-                result.innerText = "请输入数字！";
-                return;
-            }
+                if (guess === null) {
+                    alert("游戏结束");
+                    break;
+                }
 
-            value = parseInt(value);
-            attempts++;
+                guess = Number(guess);
+                count++;
 
-            if (value === secret) {
-                result.innerText = "🎉 猜对了！";
-            } else if (value > secret) {
-                result.innerText = "太大了";
-            } else {
-                result.innerText = "太小了";
-            }
-
-            if (attempts >= maxAttempts && value !== secret) {
-                result.innerText = "❌ 游戏结束！答案是 " + secret;
+                if (guess > secret) {
+                    alert("太大了");
+                } else if (guess < secret) {
+                    alert("太小了");
+                } else {
+                    alert("🎉 猜对了！你用了 " + count + " 次！");
+                    break;
+                }
             }
         }
     </script>
